@@ -1,5 +1,4 @@
 import { useState } from "react";
-import { Link } from "react-router";
 
 export default function LoginPage() {
   const [message, setMessage] = useState("");
@@ -54,11 +53,6 @@ export default function LoginPage() {
           {message}
         </p>
       )}
-      <p className="mt-6 text-center">
-        <Link className="text-blue-600 underline" to="/office">
-          Office Management
-        </Link>
-      </p>
     </section>
   );
 }

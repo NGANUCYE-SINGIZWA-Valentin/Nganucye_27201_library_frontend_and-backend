@@ -13,12 +13,8 @@ function getErrorMessage(error, fallback) {
 export default function Office() {
   const [offices, setOffices] = useState([]);
   const [searchTerm, setSearchTerm] = useState("");
-  const [officeNumberInput, setOfficeNumberInput] = useState("");
-  const [officeNameInput, setOfficeNameInput] = useState("");
   const [isLoading, setIsLoading] = useState(true);
-  const [isSaving, setIsSaving] = useState(false);
   const [errorMessage, setErrorMessage] = useState("");
-  const [successMessage, setSuccessMessage] = useState("");
   const [deletingOfficeNumber, setDeletingOfficeNumber] = useState(null);
 
   useEffect(() => {
@@ -46,58 +42,12 @@ export default function Office() {
     );
   }, [offices, searchTerm]);
 
-  async function createOffice(event) {
-    event.preventDefault();
-
-    const officeNumber = Number(officeNumberInput);
-    const name = officeNameInput.trim();
-    if (
-      !Number.isInteger(officeNumber) ||
-      officeNumber < 1 ||
-      officeNumber > 2147483647 ||
-      !name
-    ) {
-      setSuccessMessage("");
-      setErrorMessage("Enter a valid office number and name.");
-      return;
-    }
-
-    setErrorMessage("");
-    setSuccessMessage("");
-    setIsSaving(true);
-
-    try {
-      await axios.post(`${OFFICES_URL}/save`, { officeNumber, name });
-      setOfficeNumberInput("");
-      setOfficeNameInput("");
-      setSearchTerm("");
-      setSuccessMessage("Office added successfully.");
-
-      try {
-        const response = await axios.get(OFFICES_URL);
-        setOffices(response.data);
-      } catch (error) {
-        setErrorMessage(
-          `Office was added, but the list could not be refreshed: ${getErrorMessage(
-            error,
-            "Could not reload offices.",
-          )}`,
-        );
-      }
-    } catch (error) {
-      setErrorMessage(getErrorMessage(error, "Could not add the office."));
-    } finally {
-      setIsSaving(false);
-    }
-  }
-
   async function deleteOffice(office) {
     if (!window.confirm(`Delete office ${office.officeNumber}?`)) {
       return;
     }
 
     setErrorMessage("");
-    setSuccessMessage("");
     setDeletingOfficeNumber(office.officeNumber);
 
     try {
@@ -120,37 +70,8 @@ export default function Office() {
   return (
     <section className="office-page" aria-labelledby="office-heading">
       <header className="office-header">
-        <h1 id="office-heading">Office Management</h1>
+        <h1 id="office-heading">Available Offices</h1>
       </header>
-
-      <form className="office-form" onSubmit={createOffice}>
-        <label className="office-form-field" htmlFor="office-number">
-          <span>Office number</span>
-          <input
-            id="office-number"
-            max="2147483647"
-            min="1"
-            onChange={(event) => setOfficeNumberInput(event.target.value)}
-            required
-            step="1"
-            type="number"
-            value={officeNumberInput}
-          />
-        </label>
-        <label className="office-form-field" htmlFor="office-name">
-          <span>Office name</span>
-          <input
-            id="office-name"
-            onChange={(event) => setOfficeNameInput(event.target.value)}
-            required
-            type="text"
-            value={officeNameInput}
-          />
-        </label>
-        <button disabled={isSaving} type="submit">
-          {isSaving ? "Adding..." : "Add Office"}
-        </button>
-      </form>
 
       <div className="office-toolbar">
         <label className="office-search">
@@ -166,11 +87,6 @@ export default function Office() {
       {errorMessage && (
         <p className="office-message office-message--error" role="alert">
           {errorMessage}
-        </p>
-      )}
-      {successMessage && (
-        <p className="office-message" role="status">
-          {successMessage}
         </p>
       )}
 

@@ -14,44 +14,6 @@
   margin: 0 0 16px;
 }
 
-.office-form {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-  margin-bottom: 20px;
-  max-width: 440px;
-}
-
-.office-form-field {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-}
-
-.office-form input {
-  background: Field;
-  border: 1px solid GrayText;
-  border-radius: 4px;
-  color: FieldText;
-  font: inherit;
-  padding: 8px;
-}
-
-.office-form button {
-  align-self: flex-start;
-  cursor: pointer;
-  font: inherit;
-  padding: 6px 12px;
-}
-
-.office-form button:disabled {
-  cursor: wait;
-}
-
-.office-message {
-  margin: 12px 0;
-}
-
 .office-toolbar {
   margin-bottom: 16px;
 }

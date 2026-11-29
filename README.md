@@ -20,4 +20,3 @@ npm run dev
 ```
 
 The login screen is a frontend-only form; authentication is not connected to the backend.
-Use the Office Management link or open `http://localhost:5173/office` to add, search, and delete offices.
