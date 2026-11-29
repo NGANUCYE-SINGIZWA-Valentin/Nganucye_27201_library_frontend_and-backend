@@ -1,0 +1,162 @@
+{
+  "info": {
+    "_postman_id": "c9a7ea3b-fd7e-4f5b-9941-c531f2c6c1d4",
+    "name": "Kigali Clinic JPA & JPQL Quiz",
+    "description": "Seed requests and A1-C4 plus bonus endpoint checks for the Kigali Clinic project.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:8083" },
+    { "key": "muvaraPracide", "value": "47482c73-b726-488e-a448-e8cf22abf942" },
+    { "key": "kellyShima", "value": "fa8bb861-2176-4abd-80df-7bc2d797ad37" },
+    { "key": "samuelMasabo", "value": "5525da24-f450-455e-841f-6d23c9916ead" },
+    { "key": "aliceMugishaOne", "value": "ea67911d-1754-456d-b88b-bd71f2f23a36" },
+    { "key": "aliceMugishaTwo", "value": "459bd42c-7954-44f3-989a-621f50060387" },
+    { "key": "johnNdayisaba", "value": "9e30c922-fd1f-424c-bd9f-5ff122e981eb" },
+    { "key": "nganucyeValentinFrequent", "value": "19017c14-8c04-4018-940d-ca0d23c12289" },
+    { "key": "nganucyeValentinSecond", "value": "775a2937-e8fd-4fb7-95a6-840b66c83916" },
+    { "key": "deboraUmwiza", "value": "9d27c0d8-14ae-40f7-afb4-0eb31f9e76c2" },
+    { "key": "phionaSingizwa", "value": "1b64e4be-44b7-471e-a82a-f99312c30fe1" },
+    { "key": "cardiologyId", "value": "59b8e8b6-64d9-4784-8521-7f69c3890694" },
+    { "key": "pediatricsId", "value": "e846223c-2f1b-4591-b641-5cc64f2e27d5" },
+    { "key": "dermatologyId", "value": "ada20cfe-9fe9-4f1c-96c5-82fd9b2a9120" }
+  ],
+  "item": [
+    {
+      "name": "Seed data",
+      "item": [
+        {
+          "name": "Assign Cardiology and Pediatrics to Muvara Pracide",
+          "request": {
+            "method": "PUT",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "[\n  \"{{cardiologyId}}\",\n  \"{{pediatricsId}}\"\n]", "options": { "raw": { "language": "json" } } },
+            "url": "{{baseUrl}}/api/doctors/{{muvaraPracide}}/specializations"
+          }
+        },
+        {
+          "name": "Assign Dermatology to Kelly Shima",
+          "request": {
+            "method": "PUT",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "[\n  \"{{dermatologyId}}\"\n]", "options": { "raw": { "language": "json" } } },
+            "url": "{{baseUrl}}/api/doctors/{{kellyShima}}/specializations"
+          }
+        },
+        {
+          "name": "Assign office 101 to Muvara Pracide",
+          "request": { "method": "PUT", "url": "{{baseUrl}}/api/doctors/{{muvaraPracide}}/office?officeNumber=101" }
+        },
+        {
+          "name": "Assign office 102 to Kelly Shima",
+          "request": { "method": "PUT", "url": "{{baseUrl}}/api/doctors/{{kellyShima}}/office?officeNumber=102" }
+        },
+        {
+          "name": "Create Anita Uwase",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"firstName\": \"Anita\",\n  \"lastName\": \"Uwase\",\n  \"dateOfBirth\": \"1999-03-12\"\n}", "options": { "raw": { "language": "json" } } },
+            "url": "{{baseUrl}}/api/patients/save"
+          }
+        },
+        {
+          "name": "Create Aisha Uwase",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"firstName\": \"Aisha\",\n  \"lastName\": \"Uwase\",\n  \"dateOfBirth\": \"2001-07-20\"\n}", "options": { "raw": { "language": "json" } } },
+            "url": "{{baseUrl}}/api/patients/save"
+          }
+        },
+        {
+          "name": "Create October scheduled appointment",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"appointmentDate\": \"2026-10-05\",\n  \"reason\": \"Consultation\",\n  \"status\": \"SCHEDULED\",\n  \"patientId\": \"{{nganucyeValentinSecond}}\",\n  \"doctorId\": \"{{kellyShima}}\"\n}", "options": { "raw": { "language": "json" } } },
+            "url": "{{baseUrl}}/api/appointments/save"
+          }
+        },
+        {
+          "name": "Create October confirmed appointment",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"appointmentDate\": \"2026-10-06\",\n  \"reason\": \"Follow-up\",\n  \"status\": \"CONFIRMED\",\n  \"patientId\": \"{{deboraUmwiza}}\",\n  \"doctorId\": \"{{samuelMasabo}}\"\n}", "options": { "raw": { "language": "json" } } },
+            "url": "{{baseUrl}}/api/appointments/save"
+          }
+        },
+        {
+          "name": "Create October cancelled appointment",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"appointmentDate\": \"2026-10-10\",\n  \"reason\": \"Review\",\n  \"status\": \"CANCELLED\",\n  \"patientId\": \"{{phionaSingizwa}}\",\n  \"doctorId\": \"{{aliceMugishaOne}}\"\n}", "options": { "raw": { "language": "json" } } },
+            "url": "{{baseUrl}}/api/appointments/save"
+          }
+        },
+        {
+          "name": "Create October completed appointment",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"appointmentDate\": \"2026-10-20\",\n  \"reason\": \"Check-up\",\n  \"status\": \"COMPLETED\",\n  \"patientId\": \"{{nganucyeValentinSecond}}\",\n  \"doctorId\": \"{{aliceMugishaTwo}}\"\n}", "options": { "raw": { "language": "json" } } },
+            "url": "{{baseUrl}}/api/appointments/save"
+          }
+        },
+        {
+          "name": "Create November scheduled appointment",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"appointmentDate\": \"2026-11-01\",\n  \"reason\": \"Consultation\",\n  \"status\": \"SCHEDULED\",\n  \"patientId\": \"{{deboraUmwiza}}\",\n  \"doctorId\": \"{{johnNdayisaba}}\"\n}", "options": { "raw": { "language": "json" } } },
+            "url": "{{baseUrl}}/api/appointments/save"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Part A - Derived queries",
+      "item": [
+        { "name": "A1 - Patients by last name", "request": { "method": "GET", "url": "{{baseUrl}}/api/patients/by-last-name?lastName=uwase" } },
+        { "name": "A2 - Appointments by status", "request": { "method": "GET", "url": "{{baseUrl}}/api/appointments/by-status?status=SCHEDULED" } },
+        { "name": "A3 - Appointments between dates", "request": { "method": "GET", "url": "{{baseUrl}}/api/appointments/between?start=2026-10-01&end=2026-10-31" } },
+        {
+          "name": "A4 - Verify double-booking conflict",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"appointmentDate\": \"2026-09-27\",\n  \"reason\": \"Conflict test\",\n  \"status\": \"SCHEDULED\",\n  \"patientId\": \"{{nganucyeValentinFrequent}}\",\n  \"doctorId\": \"{{muvaraPracide}}\"\n}", "options": { "raw": { "language": "json" } } },
+            "url": "{{baseUrl}}/api/appointments/save"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Part B - JPQL joins",
+      "item": [
+        { "name": "B1 - Doctors by specialization", "request": { "method": "GET", "url": "{{baseUrl}}/api/doctors/by-specialization?name=cardiology" } },
+        { "name": "B2 - Doctors without office", "request": { "method": "GET", "url": "{{baseUrl}}/api/doctors/without-office" } },
+        { "name": "B3 - Unused specializations", "request": { "method": "GET", "url": "{{baseUrl}}/api/specializations/unused" } },
+        { "name": "B4 - Patients of Muvara Pracide", "request": { "method": "GET", "url": "{{baseUrl}}/api/patients/of-doctor/{{muvaraPracide}}" } }
+      ]
+    },
+    {
+      "name": "Part C - Aggregates and bulk update",
+      "item": [
+        { "name": "C1 - Appointment counts by status", "request": { "method": "GET", "url": "{{baseUrl}}/api/appointments/stats/by-status" } },
+        { "name": "C2 - Frequent patients", "request": { "method": "GET", "url": "{{baseUrl}}/api/patients/frequent?min=3" } },
+        { "name": "C3 - Busiest office", "request": { "method": "GET", "url": "{{baseUrl}}/api/offices/busiest" } },
+        { "name": "C4 - Cancel Kelly Shima's appointments for a day", "request": { "method": "PATCH", "url": "{{baseUrl}}/api/appointments/cancel-day?doctorId={{kellyShima}}&date=2026-10-05" } }
+      ]
+    },
+    {
+      "name": "Bonus",
+      "item": [
+        { "name": "Appointments page by page", "request": { "method": "GET", "url": "{{baseUrl}}/api/appointments/page?page=0&size=5&sort=appointmentDate,desc" } },
+        { "name": "Delete cancelled before date", "request": { "method": "DELETE", "url": "{{baseUrl}}/api/appointments/cancelled-before?date=2026-10-15" } }
+      ]
+    }
+  ]
+}

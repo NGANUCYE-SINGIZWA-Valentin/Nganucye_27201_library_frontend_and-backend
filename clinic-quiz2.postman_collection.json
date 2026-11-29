@@ -1,0 +1,173 @@
+{
+  "info": {
+    "_postman_id": "35a8559c-2cf0-40eb-bb55-8ec9b5219a0e",
+    "name": "Kigali Clinic Backend Quiz 2",
+    "description": "Quiz 2 requirements A1-D4 and both bonuses. Request variables reference the clinic database used during verification; update IDs if the database is reseeded. Run requests individually or in order. C4 has three requests because the requirement specifies update, prescription deletion, and appointment deletion protection.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:8083" },
+    { "key": "specializationDoctorId", "value": "5525da24-f450-455e-841f-6d23c9916ead" },
+    { "key": "specializationId", "value": "1446f59f-8ed5-43ef-94d9-3b801fc46d84" },
+    { "key": "officeDoctorId", "value": "47482c73-b726-488e-a448-e8cf22abf942" },
+    { "key": "patientId", "value": "1b64e4be-44b7-471e-a82a-f99312c30fe1" },
+    { "key": "doctorId", "value": "5525da24-f450-455e-841f-6d23c9916ead" },
+    { "key": "scheduledAppointmentId", "value": "f0527818-312f-466a-bad8-f9a1406fbf7b" },
+    { "key": "completedAppointmentId", "value": "4918b891-1d21-4401-bd5a-460f6961c553" },
+    { "key": "prescriptionId", "value": "a36d26a6-be5e-4477-92fd-bf54b875f373" },
+    { "key": "patientSsNumber", "value": "RW-10001" }
+  ],
+  "item": [
+    {
+      "name": "A1 - Add specialization",
+      "request": {
+        "method": "PUT",
+        "url": "{{baseUrl}}/api/doctors/{{specializationDoctorId}}/specializations/{{specializationId}}"
+      }
+    },
+    {
+      "name": "A2 - Remove specialization",
+      "request": {
+        "method": "DELETE",
+        "url": "{{baseUrl}}/api/doctors/{{specializationDoctorId}}/specializations/{{specializationId}}"
+      }
+    },
+    {
+      "name": "A3 - List free offices",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/offices/free"
+      }
+    },
+    {
+      "name": "A4 - Move doctor to office 103",
+      "request": {
+        "method": "PATCH",
+        "url": "{{baseUrl}}/api/doctors/{{officeDoctorId}}/office?officeNumber=103"
+      }
+    },
+    {
+      "name": "B1 - Safe booking forces SCHEDULED",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"appointmentDate\": \"2026-12-01\",\n  \"reason\": \"Quiz 2 safe-booking test\",\n  \"status\": \"COMPLETED\",\n  \"doctor\": { \"id\": \"{{doctorId}}\" },\n  \"patient\": { \"id\": \"{{patientId}}\" }\n}",
+          "options": { "raw": { "language": "json" } }
+        },
+        "url": "{{baseUrl}}/api/appointments/save"
+      }
+    },
+    {
+      "name": "B2 - Change appointment status",
+      "request": {
+        "method": "PATCH",
+        "url": "{{baseUrl}}/api/appointments/{{scheduledAppointmentId}}/status?status=CONFIRMED"
+      }
+    },
+    {
+      "name": "B3 - Reschedule appointment",
+      "request": {
+        "method": "PATCH",
+        "url": "{{baseUrl}}/api/appointments/{{scheduledAppointmentId}}/reschedule?newDate=2026-12-02"
+      }
+    },
+    {
+      "name": "C1 - Save prescription for completed appointment",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"medicineName\": \"Amoxicillin\",\n  \"dosage\": \"1 tablet, 3 times a day\",\n  \"durationDays\": 7\n}",
+          "options": { "raw": { "language": "json" } }
+        },
+        "url": "{{baseUrl}}/api/prescriptions/save?appointmentId={{completedAppointmentId}}"
+      }
+    },
+    {
+      "name": "C2 - Prescriptions for appointment",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/prescriptions/appointment/{{completedAppointmentId}}"
+      }
+    },
+    {
+      "name": "C3 - Patient prescription history",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/prescriptions/patient/{{patientSsNumber}}"
+      }
+    },
+    {
+      "name": "C4 - Update prescription",
+      "request": {
+        "method": "PUT",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"medicineName\": \"Ibuprofen\",\n  \"dosage\": \"200 mg twice a day\",\n  \"durationDays\": 5\n}",
+          "options": { "raw": { "language": "json" } }
+        },
+        "url": "{{baseUrl}}/api/prescriptions/update/{{prescriptionId}}"
+      }
+    },
+    {
+      "name": "C4 - Delete prescription",
+      "request": {
+        "method": "DELETE",
+        "url": "{{baseUrl}}/api/prescriptions/delete/{{prescriptionId}}"
+      }
+    },
+    {
+      "name": "C4 - Protect appointment with prescriptions",
+      "request": {
+        "method": "DELETE",
+        "url": "{{baseUrl}}/api/appointments/{{completedAppointmentId}}"
+      }
+    },
+    {
+      "name": "D1 - Doctor agenda excluding cancelled",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/doctors/{{officeDoctorId}}/agenda?date=2026-09-27"
+      }
+    },
+    {
+      "name": "D2 - Patient upcoming appointments",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/patients/RW-20002/upcoming"
+      }
+    },
+    {
+      "name": "D3 - Search doctors by name",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/doctors/search?name=gis"
+      }
+    },
+    {
+      "name": "D4 - Dashboard summary",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/dashboard/summary"
+      }
+    },
+    {
+      "name": "BONUS-1 - Most prescribed medicines",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/prescriptions/stats/top-medicines"
+      }
+    },
+    {
+      "name": "BONUS-2 - Doctor workload",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/doctors/workload?start=2026-10-01&end=2026-11-30"
+      }
+    }
+  ]
+}

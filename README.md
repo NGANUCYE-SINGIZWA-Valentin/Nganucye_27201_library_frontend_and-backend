@@ -1,0 +1,20 @@
+# 27201_library_frontend_and_backend
+
+Clinic management project with a Spring Boot backend and React frontends.
+
+## Run the backend
+
+Set the PostgreSQL password in PowerShell, then start Spring Boot:
+
+```powershell
+$env:DB_PASSWORD = "your-postgres-password"
+.\mvnw.cmd spring-boot:run
+```
+
+## Run the frontend
+
+```powershell
+cd library-frontend
+npm install
+npm run dev
+```

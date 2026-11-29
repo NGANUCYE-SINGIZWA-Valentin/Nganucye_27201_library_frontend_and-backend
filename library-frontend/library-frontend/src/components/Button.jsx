@@ -1,0 +1,9 @@
+ import React from 'react'
+
+  export default function Button({buttonLabel, action}) {
+   return (
+     <div>
+          <button onClick={action}>{buttonLabel || "Click Me"}</button>
+     </div>
+   )
+ }
