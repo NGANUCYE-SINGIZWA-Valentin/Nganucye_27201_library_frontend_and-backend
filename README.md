@@ -1,4 +1,4 @@
-# 27201_library_frontend_and_backend
+# Library_frontend_and_backend
 
 Clinic management project with a Spring Boot backend and React frontends.
 
