@@ -1,12 +1,12 @@
 
 
 import "./App.css";
-import Office from "./components/Office";
+import LoginPage from "./components/LoginPage";
 
 function App() {
   return (
     <main className="app-shell">
-      <Office />
+      <LoginPage />
     </main>
   );
 }

@@ -18,3 +18,5 @@ cd library-frontend
 npm install
 npm run dev
 ```
+
+The login screen is a frontend-only form; authentication is not connected to the backend.
